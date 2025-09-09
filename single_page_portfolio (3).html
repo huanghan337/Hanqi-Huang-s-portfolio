@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hanqi Huang — Personal Portfolio</title>
+  <meta name="description" content="Hanqi Huang — beginner web developer portfolio showcasing projects, skills, and music favorites." />
+  <style>
+    :root{
+      --maroon:#7f2738;
+      --rose:#f5d7d7;
+      --blush:#f9e4e4;
+      --card:#f3c7c7;
+      --muted:#6b3f44;
+      --accent:#ffbbc4;
+      --shadow: rgba(0,0,0,0.12);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background-color:var(--blush);color:var(--muted);-webkit-font-smoothing:antialiased;padding:0}
+
+    header{background:var(--maroon);color:#fff;padding:12px 20px;position:sticky;top:0;z-index:50}
+    .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+    .nav a{color:#fff;text-decoration:none;margin:0 8px;font-size:14px}
+    .brand{font-weight:700}
+
+    .hero-wrap{background-image:url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1400&q=80');background-size:cover;background-position:center;padding:48px 20px 84px 20px;text-align:center}
+    .hero-content{max-width:900px;margin:0 auto;padding-top:12px}
+    .avatar-circle{width:160px;height:160px;border-radius:50%;background:linear-gradient(180deg,#fff9,#ffe8);display:inline-grid;place-items:center;border:8px solid rgba(127,39,56,0.12);box-shadow:0 8px 30px var(--shadow)}
+    .avatar-circle img{width:82%;height:82%;object-fit:contain;border-radius:50%}
+    .welcome{color:#fff;margin-top:16px;font-size:26px}
+    .sub{color:#ffe8e8;margin-top:8px}
+
+    main{max-width:1100px;margin:-48px auto 60px;display:grid;grid-template-columns:1fr;gap:28px;padding:0 20px}
+    .card{background:var(--rose);border-radius:12px;padding:22px;box-shadow:0 6px 20px var(--shadow);border:1px solid rgba(0,0,0,0.04)}
+
+    h2.section-title{margin:6px 0 16px 0;text-align:center;color:var(--maroon);font-size:20px}
+    p.lead{color:var(--muted);text-align:center;margin:0 auto;max-width:700px}
+
+    .skills{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+    .skill{width:92px;height:92px;border-radius:12px;background:linear-gradient(180deg,var(--card),#f7d6d6);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px var(--shadow);font-weight:700;color:var(--maroon);font-size:16px}
+    .skill small{display:block;font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+
+    .projects-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:18px}
+    .project{background:linear-gradient(180deg,#ffd8d8,#ffd0d0);padding:18px;border-radius:10px;border:1px solid rgba(127,39,56,0.08)}
+    .project h3{margin:0 0 8px 0;color:var(--maroon)}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .pill{display:inline-block;padding:8px 12px;background:#fff;border-radius:999px;font-size:13px;color:var(--maroon);text-decoration:none;border:1px solid rgba(0,0,0,0.04);box-shadow:0 6px 14px var(--shadow)}
+
+    .songs{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;padding-top:8px}
+    .song{width:140px;text-align:center}
+    .song .disc{width:120px;height:120px;border-radius:50%;background:#fff;padding:6px;border:6px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,0.08);display:inline-grid;place-items:center}
+    .song img{width:96%;height:96%;border-radius:50%;object-fit:cover}
+    .song .title{font-size:13px;margin-top:8px;font-weight:700;color:var(--maroon)}
+    .song .artist{font-size:12px;color:var(--muted)}
+
+    .contact-row{display:flex;gap:12px;justify-content:center;margin-top:12px}
+    .social{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--maroon);text-decoration:none}
+
+    footer{background:var(--maroon);color:#fff;padding:18px;text-align:center;margin-top:30px}
+
+    @media(min-width:720px){main{grid-template-columns:1fr 360px}.projects-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1000px){.projects-grid{grid-template-columns:repeat(3,1fr)}}
+
+    a:focus{outline:3px solid rgba(255,187,196,0.25);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Hanqi Huang</div>
+      <nav aria-label="main navigation">
+        <a href="#home">home</a>
+        <a href="#about">about</a>
+        <a href="#skills">skills</a>
+        <a href="#projects">projects</a>
+        <a href="#songs">songs</a>
+        <a href="#contact">contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-wrap" id="home">
+    <div class="hero-content">
+      <div class="avatar-circle" role="img" aria-label="profile avatar">
+        <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a1?auto=format&fit=crop&w=400&q=80" alt="Hanqi Huang avatar" />
+      </div>
+      <div class="welcome">welcome to <strong style="background:#fff;padding:4px 8px;border-radius:6px;color:var(--maroon);">Hanqi's space</strong></div>
+      <div class="sub">scroll down to learn more about me!</div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about" class="card" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">about me</h2>
+      <p class="lead"><strong>Hanqi Huang</strong> — Although I'm a beginner web developer, I have a strong interest in this skill. <br><em>对于 web developer 来说虽然我是初学者，但我对于这项技能有很高的兴趣。</em></p>
+    </section>
+
+    <aside class="card" aria-labelledby="skills-title">
+      <h2 class="section-title" id="skills-title">skills</h2>
+      <p class="lead">my tools of the trade</p>
+      <div class="skills" id="skills">
+        <div>
+          <div class="skill">Python</div>
+          <small style="display:block;text-align:center;color:var(--muted)">python</small>
+        </div>
+        <div>
+          <div class="skill">Languages</div>
+          <small style="display:block;text-align:center;color:var(--muted)">languages</small>
+        </div>
+        <div>
+          <div class="skill">Gen AI</div>
+          <small style="display:block;text-align:center;color:var(--muted)">gen ai</small>
+        </div>
+        <div>
+          <div class="skill">HTML</div>
+          <small style="display:block;text-align:center;color:var(--muted)">html</small>
+        </div>
+        <div>
+          <div class="skill">CSS</div>
+          <small style="display:block;text-align:center;color:var(--muted)">css</small>
+        </div>
+      </div>
+    </aside>
+
+    <section id="projects" class="card">
+      <h2 class="section-title">projects</h2>
+      <p class="lead">what i've been up to lately — click demo or repo to explore</p>
+
+      <div class="projects-grid" aria-live="polite">
+        <article class="project" tabindex="0">
+          <h3>match game</h3>
+          <p>Try to get all 6 matches in this fun memory card game built with HTML/CSS/JS.</p>
+          <div style="margin-top:10px"><a class="pill" href="#">github</a> <a class="pill" href="#">demo</a></div>
+        </article>
+
+        <article class="project" tabindex="0">
+          <h3>text-to-speech site</h3>
+          <p>A small tool using the Web Speech API to read user input aloud — helpful for accessibility.</p>
+          <div style="margin-top:10px"><a class="pill" href="#">github</a> <a class="pill" href="#">demo</a></div>
+        </article>
+
+        <article class="project" tabindex="0">
+          <h3>mad libs</h3>
+          <p>A playful interactive mad-libs page built with dynamic DOM updates and CSS motion effects.</p>
+          <div style="margin-top:10px"><a class="pill" href="#">github</a> <a class="pill" href="#">demo</a></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="songs" class="card">
+      <h2 class="section-title">songs</h2>
+      <p class="lead">some of my favorite songs to code to — click an image to hear a short snippet</p>
+
+      <div class="songs" role="list">
+        <div class="song" role="listitem">
+          <button class="disc" onclick="playSample('samples/jvke-im-not-okay.mp3')" aria-label="play I'm Not Okay sample"><img src="https://images.unsplash.com/photo-1485579149621-3123dd979885?auto=format&fit=crop&w=400&q=80" alt="JVKE"></button>
+          <div class="title">I'm Not Okay</div>
+          <div class="artist">JVKE</div>
+        </div>
+
+        <div class="song" role="listitem">
+          <button class="disc" onclick="playSample('samples/sinatra-my-way.mp3')" aria-label="play My Way sample"><img src="https://images.unsplash.com/photo-1517511620798-cec17d428bc0?auto=format&fit=crop&w=400&q=80" alt="Frank Sinatra"></button>
+          <div class="title">My Way</div>
+          <div class="artist">Francis Albert Sinatra</div>
+        </div>
+
+        <div class="song" role="listitem">
+          <button class="disc" onclick="playSample('samples/billie-birds-of-a-feather.mp3')" aria-label="play Birds of a Feather sample"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=400&q=80" alt="Billie Eilish"></button>
+          <div class="title">Birds of a Feather</div>
+          <div class="artist">Billie Eilish</div>
+        </div>
+
+        <div class="song" role="listitem">
+          <button class="disc" onclick="playSample('samples/chuck-you-never-can-tell.mp3')" aria-label="play You Never Can Tell sample"><img src="https://images.unsplash.com/photo-1511376777868-611b54f68947?auto=format&fit=crop&w=400&q=80" alt="Chuck Berry"></button>
+          <div class="title">You Never Can Tell</div>
+          <div class="artist">Chuck Berry</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2 class="section-title">contact</h2>
+      <p class="lead">don't be shy, reach out!</p>
+      <div class="contact-row">
+        <a class="social" href="#" aria-label="linkedin">in</a>
+        <a class="social" href="#" aria-label="github">gh</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© 2025 <strong>Hanqi Huang</strong></div>
+  </footer>
+
+  <script>
+    function playSample(src){
+      try{
+        if(window._sample){ window._sample.pause(); window._sample=null; }
+        window._sample = new Audio(src);
+        window._sample.volume = 0.65;
+        window._sample.play();
+      }catch(e){ alert('Please add audio files into the samples/ folder or update the paths.'); }
+    }
+
+    // smooth scroll for nav
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+  </script>
+</body>
+</html>
